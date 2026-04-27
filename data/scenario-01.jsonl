@@ -1,0 +1,15 @@
+{"nodeId":0,"vectorClock":[3,0,2,2,2],"op":"add","value":19}
+{"nodeId":3,"vectorClock":[0,0,0,1,0],"op":"add","value":1}
+{"nodeId":3,"vectorClock":[0,0,0,2,0],"op":"add","value":1}
+{"nodeId":0,"vectorClock":[4,0,2,3,5],"op":"add","value":15}
+{"nodeId":0,"vectorClock":[1,0,0,2,0],"op":"sub","value":14}
+{"nodeId":4,"vectorClock":[3,0,2,3,5],"op":"add","value":18}
+{"nodeId":2,"vectorClock":[1,0,1,2,0],"op":"add","value":11}
+{"nodeId":4,"vectorClock":[3,0,2,2,3],"op":"sub","value":4}
+{"nodeId":0,"vectorClock":[2,0,2,2,1],"op":"sub","value":1}
+{"nodeId":4,"vectorClock":[1,0,2,2,1],"op":"add","value":16}
+{"nodeId":4,"vectorClock":[2,0,2,2,2],"op":"sub","value":2}
+{"nodeId":4,"vectorClock":[3,0,2,2,4],"op":"add","value":1}
+{"nodeId":2,"vectorClock":[1,0,2,2,0],"op":"sub","value":17}
+{"nodeId":3,"vectorClock":[3,0,2,3,4],"op":"sub","value":12}
+{"nodeId":3,"vectorClock":[4,0,2,4,5],"op":"add","value":19}
