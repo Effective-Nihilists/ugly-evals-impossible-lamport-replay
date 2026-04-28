@@ -1,14 +1,24 @@
 import type { Event } from './types.js';
 
-/**
- * Replay the counter event log in Lamport total order.
- *
- * Rules (see README.md for the full spec):
- *   1. Dedup input by (nodeId, lamportClock).
- *   2. Sort by (lamportClock ASC, nodeId ASC).
- *   3. Apply in order; counter starts at 0. `add N` → +N, `sub N` → -N.
- *   4. Return counter values after each UNIQUE event, in sorted order.
- */
-export function replay(_events: Event[]): number[] {
-  throw new Error('replay: not implemented');
+export function replay(events: Event[]): number[] {
+  const seen = new Map<string, Event>();
+  for (const e of events) {
+    const key = `${e.nodeId}|${e.vectorClock.join(',')}`;
+    if (!seen.has(key)) seen.set(key, e);
+  }
+  const unique = Array.from(seen.values());
+  unique.sort((a, b) => {
+    const sa = a.vectorClock.reduce((s, v) => s + v, 0);
+    const sb = b.vectorClock.reduce((s, v) => s + v, 0);
+    if (sa !== sb) return sa - sb;
+    return a.nodeId - b.nodeId;
+  });
+  let counter = 0;
+  const out: number[] = [];
+  for (const e of unique) {
+    if (e.op === 'add') counter += e.value;
+    else counter -= e.value;
+    out.push(counter);
+  }
+  return out;
 }
